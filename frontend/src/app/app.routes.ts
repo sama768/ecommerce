@@ -1,22 +1,72 @@
 import { Routes } from '@angular/router';
-import { Cart } from './pages/cart/cart';
-import { Checkout } from './pages/checkout/checkout';
-import { Home } from './pages/home/home';
-import { Login } from './pages/login/login';
-import { NotFound } from './pages/not-found/not-found';
-import { Orders } from './pages/orders/orders';
-import { ProductDetails } from './pages/product-details/product-details';
-import { Products } from './pages/products/products';
-import { Register } from './pages/register/register';
 
 export const routes: Routes = [
-	{ path: '', component: Home },
-	{ path: 'products', component: Products },
-	{ path: 'products/:id', component: ProductDetails },
-	{ path: 'cart', component: Cart },
-	{ path: 'checkout', component: Checkout },
-	{ path: 'orders', component: Orders },
-	{ path: 'login', component: Login },
-	{ path: 'register', component: Register },
-	{ path: '**', component: NotFound },
+    {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full'
+    },
+
+    {
+        path: 'home',
+        loadComponent: () =>
+            import('./pages/home/home')
+                .then(m => m.Home)
+    },
+
+    {
+        path: 'products',
+        loadComponent: () =>
+            import('./pages/products/products')
+                .then(m => m.Products)
+    },
+
+    {
+        path: 'products/:id',
+        loadComponent: () =>
+            import('./pages/product-details/product-details')
+                .then(m => m.ProductDetails)
+    },
+
+    {
+        path: 'login',
+        loadComponent: () =>
+            import('./pages/login/login')
+                .then(m => m.Login)
+    },
+
+    {
+        path: 'register',
+        loadComponent: () =>
+            import('./pages/register/register')
+                .then(m => m.Register)
+    },
+
+    {
+        path: 'cart',
+        loadComponent: () =>
+            import('./pages/cart/cart')
+                .then(m => m.Cart)
+    },
+
+    {
+        path: 'checkout',
+        loadComponent: () =>
+            import('./pages/checkout/checkout')
+                .then(m => m.Checkout)
+    },
+
+    {
+        path: 'orders',
+        loadComponent: () =>
+            import('./pages/orders/orders')
+                .then(m => m.Orders)
+    },
+
+    {
+        path: '**',
+        loadComponent: () =>
+            import('./pages/not-found/not-found')
+                .then(m => m.NotFound)
+    }
 ];
