@@ -1,0 +1,9 @@
+ :host {
+	display: block;
+	min-height: 100vh;
+}
+
+main {
+	min-height: calc(100vh - 7rem);
+	padding: 2rem 1rem;
+}
