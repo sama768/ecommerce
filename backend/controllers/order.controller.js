@@ -2,38 +2,52 @@ const Order = require('../models/order.model.js');
 
 const getAllOrders = async (req, res) => {
     try {
-        const orders = await Order.find({}, { __v: false });
+        const orders = await Order.find()
+            .populate('user', '-password')
+            .populate('items.product');
+
         res.json(orders);
     } catch (error) {
-        res.status(500).json({ error: 'Server error' });
+        res.status(500).json({
+            error: 'Server error'
+        });
     }
 };
 
 const getOrderById = async (req, res) => {
     try {
-        const order = await Order.findById(req.params.id);
+        const order = await Order.findById(req.params.id)
+            .populate('user', '-password')
+            .populate('items.product');
 
         if (!order) {
-            return res.status(404).json({ error: 'Order not found' });
+            return res.status(404).json({
+                error: 'Order not found'
+            });
         }
 
         res.json(order);
     } catch (error) {
-        res.status(500).json({ error: 'Server error' });
+        res.status(500).json({
+            error: 'Server error'
+        });
     }
 };
 
-const addOrder = async (req, res) => {
+const createOrder = async (req, res) => {
     try {
-        const order = new Order(req.body);
-        await order.save();
+        const newOrder = new Order(req.body);
+
+        await newOrder.save();
 
         res.status(201).json({
             msg: 'Order created successfully',
-            order
+            order: newOrder
         });
     } catch (error) {
-        res.status(500).json({ error: 'Server error' });
+        res.status(500).json({
+            error: 'Server error'
+        });
     }
 };
 
@@ -46,7 +60,9 @@ const updateOrder = async (req, res) => {
         );
 
         if (!order) {
-            return res.status(404).json({ error: 'Order not found' });
+            return res.status(404).json({
+                error: 'Order not found'
+            });
         }
 
         res.json({
@@ -54,7 +70,9 @@ const updateOrder = async (req, res) => {
             order
         });
     } catch (error) {
-        res.status(500).json({ error: 'Server error' });
+        res.status(500).json({
+            error: 'Server error'
+        });
     }
 };
 
@@ -63,19 +81,24 @@ const deleteOrder = async (req, res) => {
         const order = await Order.findByIdAndDelete(req.params.id);
 
         if (!order) {
-            return res.status(404).json({ error: 'Order not found' });
+            return res.status(404).json({
+                error: 'Order not found'
+            });
         }
 
-        res.json({ msg: 'Order deleted successfully' });
+        res.json({
+            msg: 'Order deleted successfully'
+        });
     } catch (error) {
-        res.status(500).json({ error: 'Server error' });
+        res.status(500).json({
+            error: 'Server error'
+        });
     }
 };
-
 module.exports = {
     getAllOrders,
     getOrderById,
-    addOrder,
+    createOrder,
     updateOrder,
     deleteOrder
 };
