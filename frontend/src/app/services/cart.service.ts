@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { CartItem } from '../models/cart-item';
-import { Product } from '../models/product';
 
 @Injectable({
   providedIn: 'root'
@@ -12,90 +11,96 @@ export class CartService {
 
   cart$ = this.cartSubject.asObservable();
 
-  addToCart(product: Product) {
+  getCart(): CartItem[] {
+    return this.cartSubject.value;
+  }
 
-    const cart = this.cartSubject.value;
+  addToCart(item: CartItem): void {
+    const currentCart = this.cartSubject.value;
 
-    const existingItem = cart.find(
-      item => item.product._id === product._id
+    const existingItem = currentCart.find(
+      cartItem => cartItem.productId === item.productId
     );
 
     if (existingItem) {
 
-      existingItem.quantity++;
+      const updatedCart = currentCart.map(cartItem =>
+        cartItem.productId === item.productId
+          ? {
+              ...cartItem,
+              quantity: cartItem.quantity + item.quantity
+            }
+          : cartItem
+      );
 
-      this.cartSubject.next([...cart]);
+      this.cartSubject.next(updatedCart);
 
     } else {
 
       this.cartSubject.next([
-        ...cart,
-        {
-          product,
-          quantity: 1
-        }
+        ...currentCart,
+        item
       ]);
-
     }
   }
 
-  increaseQuantity(productId: string) {
+  removeFromCart(productId: string): void {
 
-    const cart = this.cartSubject.value;
-
-    const item = cart.find(
-      item => item.product._id === productId
+    const updatedCart = this.cartSubject.value.filter(
+      item => item.productId !== productId
     );
 
-    if (item) {
-      item.quantity++;
-    }
-
-    this.cartSubject.next([...cart]);
+    this.cartSubject.next(updatedCart);
   }
 
-  decreaseQuantity(productId: string) {
+  increaseQuantity(productId: string): void {
 
-    const cart = this.cartSubject.value;
-
-    const item = cart.find(
-      item => item.product._id === productId
+    const updatedCart = this.cartSubject.value.map(item =>
+      item.productId === productId
+        ? {
+            ...item,
+            quantity: item.quantity + 1
+          }
+        : item
     );
 
-    if (!item) return;
-
-    if (item.quantity > 1) {
-      item.quantity--;
-    } else {
-      this.removeFromCart(productId);
-      return;
-    }
-
-    this.cartSubject.next([...cart]);
+    this.cartSubject.next(updatedCart);
   }
 
-  removeFromCart(productId: string) {
+  decreaseQuantity(productId: string): void {
 
-    const cart = this.cartSubject.value.filter(
-      item => item.product._id !== productId
-    );
+    const updatedCart = this.cartSubject.value
+      .map(item =>
+        item.productId === productId
+          ? {
+              ...item,
+              quantity: item.quantity - 1
+            }
+          : item
+      )
+      .filter(item => item.quantity > 0);
 
-    this.cartSubject.next(cart);
+    this.cartSubject.next(updatedCart);
   }
 
-  getCartCount(): number {
-
-    return this.cartSubject.value.reduce(
-      (total, item) => total + item.quantity,
-      0
-    );
+  clearCart(): void {
+    this.cartSubject.next([]);
   }
 
   getTotal(): number {
 
     return this.cartSubject.value.reduce(
       (total, item) =>
-        total + item.product.price * item.quantity,
+        total + item.price * item.quantity,
+      0
+    );
+  }
+
+  getCartCount(): number {
+
+    return this.cartSubject.value.reduce(
+      (count, item) =>
+        count + item.quantity,
       0
     );
   }

@@ -46,14 +46,14 @@ export const routes: Routes = [
         path: 'cart',
         loadComponent: () =>
             import('./pages/cart/cart')
-                .then(m => m.Cart)
+                .then(m => m.CartComponent)
     },
 
     {
         path: 'checkout',
         loadComponent: () =>
             import('./pages/checkout/checkout')
-                .then(m => m.Checkout)
+                .then(m => m.CheckoutComponent)
     },
 
     {
