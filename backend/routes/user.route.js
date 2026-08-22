@@ -1,33 +1,16 @@
 const express = require('express');
 
-const userController =
-    require('../controllers/user.controller.js');
-
-const {
-    registerValidation,
-    loginValidation
-} = require('../middlewares/user.validation.js');
-
+const userController = require('../controllers/user.controller.js');
 
 const router = express.Router();
 
-
 router.route('/')
-    .get(userController.getAllUsers);
+    .get(userController.getAllUsers)
+    .post(userController.addUser);
 
-
-router.route('/register')
-    .post(
-        registerValidation,
-        userController.register
-    );
-
-
-router.route('/login')
-    .post(
-        loginValidation,
-        userController.login
-    );
-
+router.route('/:id')
+    .get(userController.getUserById)
+    .patch(userController.updateUser)
+    .delete(userController.deleteUser);
 
 module.exports = router;

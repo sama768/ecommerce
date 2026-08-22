@@ -1,1 +1,38 @@
-<p>home works!</p>
+<section class="home">
+
+	<div class="home__hero">
+		<h1>Find your next phone.</h1>
+		<p>Browse the latest phones from Apple, Samsung, Google, Xiaomi and OnePlus.</p>
+		<a routerLink="/products" class="home__cta">Shop all products</a>
+	</div>
+
+	<div class="home__featured">
+
+		<h2>Featured products</h2>
+
+		@if (loading()) {
+			<p class="home__state">Loading featured products...</p>
+		}
+
+		@if (!loading() && error()) {
+			<div class="home__state home__state--error">
+				<p>Couldn't load featured products right now.</p>
+				<button type="button" (click)="loadFeaturedProducts()">Retry</button>
+			</div>
+		}
+
+		@if (!loading() && !error() && featuredProducts().length === 0) {
+			<p class="home__state">No products yet. Check back soon.</p>
+		}
+
+		@if (!loading() && !error() && featuredProducts().length > 0) {
+			<div class="home__grid">
+				@for (product of featuredProducts(); track product._id) {
+					<app-product-card [product]="product" />
+				}
+			</div>
+		}
+
+	</div>
+
+</section>

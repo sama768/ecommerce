@@ -1,7 +1,15 @@
 <nav aria-label="Main navigation">
-	<a routerLink="/" aria-label="Home">E-commerce</a>
-	<a routerLink="/products">Products</a>
-	<a routerLink="/cart">Cart</a>
-	<a routerLink="/orders">Orders</a>
-	<a routerLink="/login">Login</a>
+	<a routerLink="/" aria-label="Home" class="navbar__brand">E-commerce</a>
+	<a routerLink="/products" routerLinkActive="is-active">Products</a>
+	<a routerLink="/products/manage" routerLinkActive="is-active">Manage Products</a>
+	<a routerLink="/cart" routerLinkActive="is-active" class="navbar__cart">
+		Cart
+		@if ((cartCount$ | async); as count) {
+			@if (count > 0) {
+				<span class="navbar__badge">{{ count }}</span>
+			}
+		}
+	</a>
+	<a routerLink="/orders" routerLinkActive="is-active">Orders</a>
+	<a routerLink="/login" routerLinkActive="is-active">Login</a>
 </nav>

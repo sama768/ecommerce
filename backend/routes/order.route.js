@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.route('/')
     .get(orderController.getAllOrders)
-    .post(orderController.createOrder);
+    .post(orderController.addOrder);
 
 router.route('/:id')
     .get(orderController.getOrderById)

@@ -1,0 +1,79 @@
+.products-page {
+	padding: 1.5rem;
+}
+
+.products-page__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.products-page__manage-link {
+	font-size: 0.85rem;
+	color: #111;
+	border: 1px solid #ddd;
+	border-radius: 0.35rem;
+	padding: 0.4rem 0.8rem;
+	text-decoration: none;
+}
+
+.products-page__manage-link:hover {
+	background: #f5f5f5;
+}
+
+.products-page__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-top: 1rem;
+}
+
+.products-page__filters select,
+.products-page__filters button {
+	padding: 0.5rem 0.7rem;
+	border: 1px solid #ddd;
+	border-radius: 0.35rem;
+	background: #fff;
+	cursor: pointer;
+}
+
+.products-page__search {
+	flex: 1 1 200px;
+	padding: 0.5rem 0.7rem;
+	border: 1px solid #ddd;
+	border-radius: 0.35rem;
+}
+
+.products-page__count {
+	margin-top: 0.75rem;
+	color: #666;
+	font-size: 0.85rem;
+}
+
+.products-page__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 1.25rem;
+	margin-top: 1rem;
+}
+
+.products-page__state {
+	margin-top: 1rem;
+	color: #666;
+}
+
+.products-page__state--error {
+	color: #b00020;
+}
+
+.products-page__state--error button {
+	margin-top: 0.5rem;
+	padding: 0.4rem 0.9rem;
+	border: 1px solid #b00020;
+	background: #fff;
+	color: #b00020;
+	border-radius: 0.35rem;
+	cursor: pointer;
+}
