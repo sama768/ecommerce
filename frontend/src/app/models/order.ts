@@ -1,37 +1,13 @@
 export interface OrderItem {
-  product: string | {
-    _id: string;
-    name: string;
-    price: number;
-  };
-
-  quantity: number;
+  productId: string;
+  name: string;
   price: number;
+  quantity: number;
 }
 
-export interface Order {
-  _id?: string;
-
-  user: string | {
-    _id: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-  };
-
+export interface CreateOrder {
   items: OrderItem[];
-
   totalPrice: number;
-
- status?:
-  | 'pending'
-  | 'confirmed'
-  | 'shipped'
-  | 'delivered'
-  | 'cancelled';
-
   shippingAddress: string;
-
-  createdAt?: string;
-  updatedAt?: string;
+  phone: string;
 }

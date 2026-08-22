@@ -1,0 +1,135 @@
+<section class="manage-products">
+
+	<div class="manage-products__header">
+		<h1>Manage Products</h1>
+		<a routerLink="/products" class="manage-products__back">&larr; Back to products</a>
+	</div>
+
+	<div class="manage-products__layout">
+
+		<form class="manage-products__form" (ngSubmit)="submit()">
+
+			<h2>{{ editingId() ? 'Edit product' : 'Add product' }}</h2>
+
+			@if (formError()) {
+				<p class="manage-products__form-error">{{ formError() }}</p>
+			}
+
+			<label>
+				Title
+				<input type="text" name="title" [(ngModel)]="form.title" required />
+			</label>
+
+			<label>
+				Description
+				<textarea name="description" rows="3" [(ngModel)]="form.description" required></textarea>
+			</label>
+
+			<div class="manage-products__row">
+				<label>
+					Price
+					<input type="number" name="price" min="0" step="0.01" [(ngModel)]="form.price" required />
+				</label>
+
+				<label>
+					Discount %
+					<input type="number" name="discountPercentage" min="0" max="100" [(ngModel)]="form.discountPercentage" />
+				</label>
+			</div>
+
+			<div class="manage-products__row">
+				<label>
+					Rating
+					<input type="number" name="rating" min="0" max="5" step="0.1" [(ngModel)]="form.rating" />
+				</label>
+
+				<label>
+					Stock
+					<input type="number" name="stock" min="0" [(ngModel)]="form.stock" />
+				</label>
+			</div>
+
+			<div class="manage-products__row">
+				<label>
+					Brand
+					<input type="text" name="brand" [(ngModel)]="form.brand" />
+				</label>
+
+				<label>
+					Category
+					<input type="text" name="category" [(ngModel)]="form.category" />
+				</label>
+			</div>
+
+			<label>
+				Thumbnail URL
+				<input type="text" name="thumbnail" [(ngModel)]="form.thumbnail" />
+			</label>
+
+			<label>
+				Image URLs (comma-separated)
+				<input type="text" name="images" [(ngModel)]="imagesText" />
+			</label>
+
+			<div class="manage-products__actions">
+				<button type="submit" [disabled]="saving()">
+					{{ editingId() ? 'Save changes' : 'Add product' }}
+				</button>
+
+				@if (editingId()) {
+					<button type="button" class="manage-products__cancel" (click)="cancelEdit()">Cancel</button>
+				}
+			</div>
+
+		</form>
+
+		<div class="manage-products__list">
+
+			@if (loading()) {
+				<p class="manage-products__state">Loading products...</p>
+			}
+
+			@if (!loading() && error()) {
+				<div class="manage-products__state manage-products__state--error">
+					<p>Something went wrong.</p>
+					<button type="button" (click)="loadProducts()">Retry</button>
+				</div>
+			}
+
+			@if (!loading() && !error() && products().length === 0) {
+				<p class="manage-products__state">No products yet. Add your first one.</p>
+			}
+
+			@if (!loading() && !error() && products().length > 0) {
+				<table class="manage-products__table">
+					<thead>
+						<tr>
+							<th>Title</th>
+							<th>Category</th>
+							<th>Price</th>
+							<th>Stock</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody>
+						@for (product of products(); track product._id) {
+							<tr>
+								<td>{{ product.title }}</td>
+								<td>{{ product.category || '-' }}</td>
+								<td>${{ product.price }}</td>
+								<td>{{ product.stock ?? 0 }}</td>
+								<td class="manage-products__row-actions">
+									<button type="button" (click)="startEdit(product)">Edit</button>
+									<button type="button" class="manage-products__delete" (click)="remove(product)">Delete</button>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			}
+
+		</div>
+
+	</div>
+
+</section>

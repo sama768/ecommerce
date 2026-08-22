@@ -1,48 +1,65 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import {
   FormBuilder,
+  FormGroup,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+
 import { Router } from '@angular/router';
 
-import { OrderService } from '../../services/order.service';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-checkout',
   standalone: true,
   imports: [
-    CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    CurrencyPipe
+
+
   ],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css'
 })
-export class CheckoutComponent {
+export class CheckoutComponent implements OnInit {
 
-  private fb = inject(FormBuilder);
-  private orderService = inject(OrderService);
-  private router = inject(Router);
+  checkoutForm!: FormGroup;
 
+  total = 0;
 
-  checkoutForm = this.fb.group({
+  constructor(
+    private fb: FormBuilder,
+    private cartService: CartService,
+    private router: Router
+  ) {}
 
-    shippingAddress: [
-      '',
-      [
-        Validators.required,
-        Validators.minLength(10)
+  ngOnInit(): void {
+
+    this.total = this.cartService.getTotal();
+
+    this.checkoutForm = this.fb.group({
+
+      shippingAddress: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(10)
+        ]
+      ],
+
+      phone: [
+        '',
+        [
+          Validators.required,
+          Validators.pattern(/^[0-9]{10,15}$/)
+        ]
       ]
-    ]
 
-  });
+    });
 
-
-  submitting = false;
-
-  errorMessage = '';
-
+  }
 
   submitOrder(): void {
 
@@ -53,59 +70,28 @@ export class CheckoutComponent {
       return;
     }
 
+    const cartItems = this.cartService.getCart();
 
-    this.submitting = true;
-    this.errorMessage = '';
+    const orderData = {
 
+      items: cartItems,
 
-    /*
-      Temporary data.
-      Later we will get these values
-      from CartService and AuthService.
-    */
-
-    const order = {
-
-      user: 'USER_ID',
-
-      items: [
-        {
-          product: 'PRODUCT_ID',
-          quantity: 1,
-          price: 100
-        }
-      ],
-
-      totalPrice: 100,
+      totalPrice: this.cartService.getTotal(),
 
       shippingAddress:
-        this.checkoutForm.value.shippingAddress!
+        this.checkoutForm.value.shippingAddress,
+
+      phone:
+        this.checkoutForm.value.phone
 
     };
 
+    console.log('Order Data:', orderData);
 
-    this.orderService.createOrder(order).subscribe({
-
-      next: () => {
-
-        this.submitting = false;
-
-        this.router.navigate(['/orders']);
-
-      },
-
-      error: (error) => {
-
-        console.log(error);
-
-        this.submitting = false;
-
-        this.errorMessage =
-          'Failed to create order';
-
-      }
-
-    });
+    /*
+      هنا Member 4 هيستخدم orderService
+      لإرسال orderData للـBackend
+    */
 
   }
 

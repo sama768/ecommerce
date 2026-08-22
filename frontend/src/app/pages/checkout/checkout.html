@@ -1,88 +1,95 @@
-<div class="container mt-4">
+<div class="container py-5">
 
-  <div class="row justify-content-center">
+  <h2 class="mb-4">
+    Checkout
+  </h2>
 
-    <div class="col-md-7">
+  <form
+    [formGroup]="checkoutForm"
+    (ngSubmit)="submitOrder()"
+  >
 
-      <div class="card shadow-sm">
+    <div class="mb-3">
 
-        <div class="card-body">
+      <label class="form-label">
+        Shipping Address
+      </label>
 
-          <h2 class="mb-4">
-            Checkout
-          </h2>
+      <textarea
+        class="form-control"
+        rows="4"
+        formControlName="shippingAddress"
+      ></textarea>
 
+      @if (
+        checkoutForm.get('shippingAddress')?.touched &&
+        checkoutForm.get('shippingAddress')?.invalid
+      ) {
 
-          @if (errorMessage) {
-            <div class="alert alert-danger">
-              {{ errorMessage }}
-            </div>
+        <div class="text-danger mt-1">
+
+          @if (
+            checkoutForm.get('shippingAddress')?.errors?.['required']
+          ) {
+            <small>
+              Address is required.
+            </small>
           }
 
+          @if (
+            checkoutForm.get('shippingAddress')?.errors?.['minlength']
+          ) {
+            <small>
+              Address must be at least 10 characters.
+            </small>
+          }
 
-          <form
-            [formGroup]="checkoutForm"
-            (ngSubmit)="submitOrder()"
-          >
+        </div>
 
-            <div class="mb-3">
+      }
 
-              <label class="form-label">
-                Shipping Address
-              </label>
-
-              <textarea
-                class="form-control"
-                rows="4"
-                formControlName="shippingAddress"
-              ></textarea>
+    </div>
 
 
-              @if (
-                checkoutForm.controls.shippingAddress.touched &&
-                checkoutForm.controls.shippingAddress.invalid
-              ) {
+    <div class="mb-3">
 
-                <div class="text-danger mt-1">
+      <label class="form-label">
+        Phone
+      </label>
 
-                  @if (
-                    checkoutForm.controls.shippingAddress.errors?.['required']
-                  ) {
-                    <small>
-                      Shipping address is required.
-                    </small>
-                  }
+      <input
+        type="tel"
+        class="form-control"
+        formControlName="phone"
+      >
 
-                  @if (
-                    checkoutForm.controls.shippingAddress.errors?.['minlength']
-                  ) {
-                    <small>
-                      Address must be at least 10 characters.
-                    </small>
-                  }
+      @if (
+        checkoutForm.get('phone')?.touched &&
+        checkoutForm.get('phone')?.invalid
+      ) {
 
-                </div>
+        <div class="text-danger mt-1">
+          <small>
+            Please enter a valid phone number.
+          </small>
+        </div>
 
-              }
+      }
 
-            </div>
+    </div>
 
 
-            <button
-              type="submit"
-              class="btn btn-primary w-100"
-              [disabled]="submitting"
-            >
+    <div class="card mt-4">
 
-              @if (submitting) {
-                Creating Order...
-              } @else {
-                Place Order
-              }
+      <div class="card-body">
 
-            </button>
+        <div class="d-flex justify-content-between">
 
-          </form>
+          <h4>Total</h4>
+
+          <h4>
+            {{ total | currency }}
+          </h4>
 
         </div>
 
@@ -90,6 +97,14 @@
 
     </div>
 
-  </div>
+
+    <button
+      type="submit"
+      class="btn btn-success w-100 mt-4"
+    >
+      Place Order
+    </button>
+
+  </form>
 
 </div>

@@ -1,1 +1,36 @@
-<p>product-card works!</p>
+<a class="product-card" [routerLink]="['/products', product()._id]">
+
+	<img
+		[src]="product().thumbnail || 'https://placehold.co/300x300?text=No+Image'"
+		[alt]="product().title"
+		class="product-card__image"
+	/>
+
+	<div class="product-card__body">
+
+		@if (product().category) {
+			<span class="product-card__category">{{ product().category }}</span>
+		}
+
+		<h3 class="product-card__title">{{ product().title }}</h3>
+
+		<div class="product-card__meta">
+			<span class="product-card__price">${{ product().price }}</span>
+
+			@if (product().rating) {
+				<span class="product-card__rating">★ {{ product().rating }}</span>
+			}
+		</div>
+
+		<button
+			type="button"
+			class="product-card__btn"
+			(click)="addToCart($event)"
+			[disabled]="product().stock === 0"
+		>
+			{{ product().stock === 0 ? 'Out of stock' : 'Add to cart' }}
+		</button>
+
+	</div>
+
+</a>
