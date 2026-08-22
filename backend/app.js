@@ -5,7 +5,7 @@ const connection = require('./db/connection');
 
 const productRoute = require('./routes/product.route');
 const userRoute = require('./routes/user.route');
-const orderRoute = require('./routes/order.route.js');
+const orderRoute = require('./routes/order.route');
 
 const app = express();
 
@@ -22,10 +22,6 @@ app.get('/', (req, res) => {
     res.json({
         message: 'E-Commerce API is running'
     });
-});
-app.get('/test', (req, res) => {
-    console.log('TEST REQUEST RECEIVED');
-    res.send('Server is working!');
 });
 
 app.listen(4000, () => {

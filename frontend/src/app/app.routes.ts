@@ -22,6 +22,13 @@ export const routes: Routes = [
     },
 
     {
+        path: 'products/manage',
+        loadComponent: () =>
+            import('./pages/manage-products/manage-products')
+                .then(m => m.ManageProducts)
+    },
+
+    {
         path: 'products/:id',
         loadComponent: () =>
             import('./pages/product-details/product-details')
@@ -53,14 +60,14 @@ export const routes: Routes = [
         path: 'checkout',
         loadComponent: () =>
             import('./pages/checkout/checkout')
-                .then(m => m.CheckoutComponent)
+                .then(m => m.Checkout)
     },
 
     {
         path: 'orders',
         loadComponent: () =>
             import('./pages/orders/orders')
-                .then(m => m.OrdersComponent)
+                .then(m => m.Orders)
     },
 
     {

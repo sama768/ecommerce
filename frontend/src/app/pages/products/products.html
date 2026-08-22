@@ -1,1 +1,63 @@
-<p>products works!</p>
+<section class="products-page">
+
+	<div class="products-page__header">
+		<h1>Products</h1>
+		<a class="products-page__manage-link" routerLink="/products/manage">Manage products</a>
+	</div>
+
+	<form class="products-page__filters" (ngSubmit)="onFilterChange()">
+
+		<input
+			type="text"
+			name="search"
+			placeholder="Search products..."
+			[(ngModel)]="search"
+			class="products-page__search"
+		/>
+
+		<select name="category" [(ngModel)]="category" (change)="onFilterChange()">
+			<option value="">All categories</option>
+			@for (cat of categories(); track cat) {
+				<option [value]="cat">{{ cat }}</option>
+			}
+		</select>
+
+		<select name="sort" [(ngModel)]="sort" (change)="onFilterChange()">
+			<option value="">Sort by</option>
+			<option value="price-asc">Price: Low to High</option>
+			<option value="price-desc">Price: High to Low</option>
+			<option value="rating-desc">Top rated</option>
+			<option value="title-asc">Name: A-Z</option>
+		</select>
+
+		<button type="submit">Search</button>
+		<button type="button" (click)="resetFilters()">Reset</button>
+
+	</form>
+
+	@if (loading()) {
+		<p class="products-page__state">Loading products...</p>
+	}
+
+	@if (!loading() && error()) {
+		<div class="products-page__state products-page__state--error">
+			<p>Something went wrong while loading products.</p>
+			<button type="button" (click)="loadProducts()">Retry</button>
+		</div>
+	}
+
+	@if (!loading() && !error() && products().length === 0) {
+		<p class="products-page__state">No products found.</p>
+	}
+
+	@if (!loading() && !error() && products().length > 0) {
+		<p class="products-page__count">{{ total() }} product(s) found</p>
+
+		<div class="products-page__grid">
+			@for (product of products(); track product._id) {
+				<app-product-card [product]="product" />
+			}
+		</div>
+	}
+
+</section>

@@ -1,1 +1,69 @@
-<p>product-details works!</p>
+<section class="product-details">
+
+	<a routerLink="/products" class="product-details__back">&larr; Back to products</a>
+
+	@if (loading()) {
+		<p class="product-details__state">Loading product...</p>
+	}
+
+	@if (!loading() && error()) {
+		<p class="product-details__state product-details__state--error">
+			Product not found.
+		</p>
+	}
+
+	@if (!loading() && !error() && product(); as p) {
+
+		<div class="product-details__content">
+
+			<img
+				[src]="p.thumbnail || 'https://placehold.co/500x500?text=No+Image'"
+				[alt]="p.title"
+				class="product-details__image"
+			/>
+
+			<div class="product-details__info">
+
+				@if (p.category) {
+					<span class="product-details__category">{{ p.category }}</span>
+				}
+
+				<h1>{{ p.title }}</h1>
+
+				@if (p.brand) {
+					<p class="product-details__brand">Brand: {{ p.brand }}</p>
+				}
+
+				@if (p.rating) {
+					<p class="product-details__rating">★ {{ p.rating }} / 5</p>
+				}
+
+				<p class="product-details__price">
+					${{ p.price }}
+					@if (p.discountPercentage) {
+						<span class="product-details__discount">-{{ p.discountPercentage }}%</span>
+					}
+				</p>
+
+				<p class="product-details__stock">
+					{{ p.stock && p.stock > 0 ? p.stock + ' in stock' : 'Out of stock' }}
+				</p>
+
+				<p class="product-details__description">{{ p.description }}</p>
+
+				<button
+					type="button"
+					class="product-details__btn"
+					(click)="addToCart()"
+					[disabled]="p.stock === 0"
+				>
+					{{ p.stock === 0 ? 'Out of stock' : 'Add to cart' }}
+				</button>
+
+			</div>
+
+		</div>
+
+	}
+
+</section>
