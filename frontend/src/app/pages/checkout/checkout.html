@@ -1,1 +1,110 @@
-<p>checkout works!</p>
+<div class="container py-5">
+
+  <h2 class="mb-4">
+    Checkout
+  </h2>
+
+  <form
+    [formGroup]="checkoutForm"
+    (ngSubmit)="submitOrder()"
+  >
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Shipping Address
+      </label>
+
+      <textarea
+        class="form-control"
+        rows="4"
+        formControlName="shippingAddress"
+      ></textarea>
+
+      @if (
+        checkoutForm.get('shippingAddress')?.touched &&
+        checkoutForm.get('shippingAddress')?.invalid
+      ) {
+
+        <div class="text-danger mt-1">
+
+          @if (
+            checkoutForm.get('shippingAddress')?.errors?.['required']
+          ) {
+            <small>
+              Address is required.
+            </small>
+          }
+
+          @if (
+            checkoutForm.get('shippingAddress')?.errors?.['minlength']
+          ) {
+            <small>
+              Address must be at least 10 characters.
+            </small>
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <div class="mb-3">
+
+      <label class="form-label">
+        Phone
+      </label>
+
+      <input
+        type="tel"
+        class="form-control"
+        formControlName="phone"
+      >
+
+      @if (
+        checkoutForm.get('phone')?.touched &&
+        checkoutForm.get('phone')?.invalid
+      ) {
+
+        <div class="text-danger mt-1">
+          <small>
+            Please enter a valid phone number.
+          </small>
+        </div>
+
+      }
+
+    </div>
+
+
+    <div class="card mt-4">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between">
+
+          <h4>Total</h4>
+
+          <h4>
+            {{ total | currency }}
+          </h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      type="submit"
+      class="btn btn-success w-100 mt-4"
+    >
+      Place Order
+    </button>
+
+  </form>
+
+</div>

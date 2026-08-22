@@ -1,1 +1,70 @@
-<p>cart-item works!</p>
+<div class="card mb-3">
+
+  <div class="card-body">
+
+    <div class="row align-items-center">
+
+      <div class="col-md-2">
+
+        <img
+          [src]="item.image"
+          [alt]="item.name"
+          class="img-fluid"
+        >
+
+      </div>
+
+      <div class="col-md-4">
+
+        <h5>{{ item.name }}</h5>
+
+        <p>{{ item.price | currency }}</p>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <button
+          class="btn btn-outline-secondary"
+          (click)="onDecrease()"
+        >
+          -
+        </button>
+
+        <span class="mx-3">
+          {{ item.quantity }}
+        </span>
+
+        <button
+          class="btn btn-outline-secondary"
+          (click)="onIncrease()"
+        >
+          +
+        </button>
+
+      </div>
+
+      <div class="col-md-2">
+
+        <strong>
+          {{ item.price * item.quantity | currency }}
+        </strong>
+
+      </div>
+
+      <div class="col-md-1">
+
+        <button
+          class="btn btn-danger"
+          (click)="onRemove()"
+        >
+          ×
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
